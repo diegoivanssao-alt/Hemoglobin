@@ -10,21 +10,21 @@ pub const INTERFACE: str = r##"<!DOCTYPE html>
 <style>
 :root {
     color-scheme: light dark;
-    --strip: #e6e1dc;
-    --bar: #f4f1ee;
-    --field: #e8e3de;
-    --raised: #fffefd;
-    --ink: #161312;
-    --soft: #625a55;
-    --line: #dcd6d0;
-    --hover: #e7e1dc;
-    --press: #dad3cc;
-    --pick: #efeae6;
-    --mark: #f9d3d8;
-    --badge: #dc1f3a;
+    --strip: #f6dfe3;
+    --bar: #fff5f6;
+    --field: #fbe8eb;
+    --raised: #fffafa;
+    --ink: #2b1216;
+    --soft: #6f4e54;
+    --line: #ecd0d5;
+    --hover: #f8e0e4;
+    --press: #f2cdd3;
+    --pick: #f9dde1;
+    --mark: #f7bcc6;
+    --badge: #b8142f;
     --red: var(--badge);
     --warn: #864f00;
-    --shade: rgba(60, 40, 30, 0.16);
+    --shade: rgba(90, 20, 35, 0.16);
     --face: system-ui, sans-serif;
     /* One measure for all of it. The type: a remark, the text itself, what a sheet is about, and its title. */
     --note: calc(12px * var(--by))/max(16px, round(up, 1.15em, 1px)) var(--face);
