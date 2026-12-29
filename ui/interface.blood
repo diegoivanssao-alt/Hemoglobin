@@ -38,36 +38,37 @@ pub const INTERFACE: str = r##"<!DOCTYPE html>
 }
 @media (prefers-color-scheme: dark) {
     :root {
-        --strip: #0e0e0e;
-        --bar: #1a1716;
-        --field: #0e0e0e;
-        --raised: #242120;
-        --ink: #f4f1ee;
-        --soft: #a79f9b;
-        --line: #37322f;
-        --hover: #2a2624;
-        --press: #3a3431;
-        --pick: #35302d;
-        --mark: #64202c;
-        --red: #f23550;
-        --warn: #e8b45a;
+        --strip: #0f090b;
+        --bar: #1a0e11;
+        --field: #0d090a;
+        --raised: #241419;
+        --ink: #eadfe1;
+        --soft: #a5878c;
+        --line: #3d2027;
+        --hover: #33161d;
+        --press: #4a1a24;
+        --pick: #5c0d1b;
+        --mark: #700e1e;
+        --badge: #a3122b;
+        --red: #ff4d63;
+        --warn: #e0a458;
         --shade: rgba(0, 0, 0, 0.55);
     }
 }
-/* A private window is dark red, whatever the desktop looks like. */
+/* A private window is violet, whatever the desktop looks like. */
 .private {
     color-scheme: dark;
-    --strip: #16090d;
-    --bar: #2a1018;
-    --field: #1a0a0f;
-    --raised: #351620;
-    --ink: #f8ecee;
-    --soft: #d0a5ae;
-    --line: #512331;
-    --hover: #3c1824;
-    --press: #4e2230;
-    --pick: #481e2b;
-    --mark: #7a2438;
+    --strip: #120b1c;
+    --bar: #1f1430;
+    --field: #150d22;
+    --raised: #2a1c40;
+    --ink: #efe9f8;
+    --soft: #b8a8d0;
+    --line: #40305c;
+    --hover: #302048;
+    --press: #402c5e;
+    --pick: #3a2856;
+    --mark: #4c3478;
     --red: #ff5c74;
     --warn: #f0c069;
     --shade: rgba(0, 0, 0, 0.55);
