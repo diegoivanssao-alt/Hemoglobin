@@ -10,21 +10,21 @@ pub const INTERFACE: str = r##"<!DOCTYPE html>
 <style>
 :root {
     color-scheme: light dark;
-    --strip: #e6e1dc;
-    --bar: #f4f1ee;
-    --field: #e8e3de;
-    --raised: #fffefd;
-    --ink: #161312;
-    --soft: #625a55;
-    --line: #dcd6d0;
-    --hover: #e7e1dc;
-    --press: #dad3cc;
-    --pick: #efeae6;
-    --mark: #f9d3d8;
-    --badge: #dc1f3a;
+    --strip: #f6dfe3;
+    --bar: #fff5f6;
+    --field: #fbe8eb;
+    --raised: #fffafa;
+    --ink: #2b1216;
+    --soft: #6f4e54;
+    --line: #ecd0d5;
+    --hover: #f8e0e4;
+    --press: #f2cdd3;
+    --pick: #f9dde1;
+    --mark: #f7bcc6;
+    --badge: #b8142f;
     --red: var(--badge);
     --warn: #864f00;
-    --shade: rgba(60, 40, 30, 0.16);
+    --shade: rgba(90, 20, 35, 0.16);
     --face: system-ui, sans-serif;
     /* Where the page is: it begins at `--left` and `--top`, and `--end` is free at the right of it and `--edge` below. The developer tools have a part of its view,
        so what is seen of it ends `--right` and `--below` before the edges of the window. If others stand beside it, all of them begin at `--first`, and `--edge` is
