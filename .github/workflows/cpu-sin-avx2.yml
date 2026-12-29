@@ -2,7 +2,7 @@
 name: cpu-sin-avx2
 on:
   push:
-    branches: [cpu-sin-avx2]
+    branches: [cpu-sin-avx2, "cpu-sin-avx2-*"]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Compilar gasta en algún momento más de los 16 GB de estas máquinas (igual que en la receta oficial).
+      - run: (sudo fallocate -l 20G /mnt/room || sudo fallocate -l 12G /mnt/room) && sudo chmod 600 /mnt/room && sudo mkswap -q /mnt/room && sudo swapon /mnt/room
       - run: sh .github/blood.sh
       - run: sudo apt-get update && sudo apt-get install -y squashfs-tools clang-20 lld-20 qemu-user && echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
       - run: blood pkg fetch
