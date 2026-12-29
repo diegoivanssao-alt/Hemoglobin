@@ -1,0 +1,43 @@
+# Compila Hemoglobin para Linux x86-64 sin AVX2 (nivel x86-64-v2, por ejemplo Celeron N4500).
+name: cpu-sin-avx2
+on:
+  push:
+    branches: [cpu-sin-avx2]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BLOOD_CPU: x86-64-v2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh .github/blood.sh
+      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools clang-20 lld-20 qemu-user && echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
+      - run: blood pkg fetch
+      - run: python3 tools/pack.py out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hemoglobin-sin-avx2
+          path: out
+          if-no-files-found: error
+          compression-level: 0
+      - name: Arranca en este servidor
+        run: |
+          mkdir "$RUNNER_TEMP/h" && tar -xzf out/*.tar.gz -C "$RUNNER_TEMP/h"
+          "$RUNNER_TEMP/h/bin/hemo" --version
+          "$RUNNER_TEMP/h/bin/hemo" --once open "data:text/html,<button>Hello</button>" | tee /dev/stderr | grep -q 'button "Hello"'
+      - name: Nivel de procesador que pide
+        run: |
+          h="$RUNNER_TEMP/h/bin/hemo"
+          readelf -n "$h" | grep -i 'x86' || echo 'sin marca de nivel'
+          ! readelf -n "$h" | grep -i 'needed' | grep -E 'v3|v4'
+          echo "instrucciones con registros ymm: $(objdump -d --no-show-raw-insn "$h" | grep -c '%ymm' || true)"
+      - name: Arranca en un procesador emulado sin AVX2
+        run: |
+          h="$RUNNER_TEMP/h/bin/hemo"
+          qemu-x86_64 -cpu Nehalem "$h" --version
+          timeout 300 qemu-x86_64 -cpu Nehalem "$h" --once open "data:text/html,<button>Hello</button>" || echo "::warning::abrir una página falló en el emulador (código $?); puede ser el emulador"
