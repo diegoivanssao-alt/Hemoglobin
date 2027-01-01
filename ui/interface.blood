@@ -160,7 +160,7 @@ svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width
 #gap { z-index: 2; }
 /* What lies on this ground in light: `--hover` is for lighter ones, and nothing would light up. */
 @media (prefers-color-scheme: light) and (forced-colors: none) {
-    html:not(.private, .side) :is(#strip:not([hidden]), #strip:not([hidden]) ~ .ends-of) { --hover: #dcd6cf; --press: #d2cac2; }
+    html:not(.private, .side) :is(#strip:not([hidden]), #strip:not([hidden]) ~ .ends-of) { --hover: #eecdd3; --press: #e6bcc4; }
 }
 .tab:hover { background: var(--hover); }
 .tab[aria-selected=true] { background: var(--bar); color: var(--ink); }

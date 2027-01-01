@@ -18,9 +18,14 @@ jobs:
       # Compilar gasta en algún momento más de los 16 GB de estas máquinas (igual que en la receta oficial).
       - run: (sudo fallocate -l 20G /mnt/room || sudo fallocate -l 12G /mnt/room) && sudo chmod 600 /mnt/room && sudo mkswap -q /mnt/room && sudo swapon /mnt/room
       - run: sh .github/blood.sh
-      - run: sudo apt-get update && sudo apt-get install -y squashfs-tools clang-20 lld-20 qemu-user && echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
+      - run: |
+          get() { sudo timeout "$1" apt-get update && sudo timeout "$1" apt-get install -y squashfs-tools clang-20 lld-20 libgcc-14-dev qemu-user; }
+          get 120 || { sudo sed -i /priority:1/d /etc/apt/apt-mirrors.txt; sudo dpkg --configure -a; get 1200; }
+          echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
       - run: blood pkg fetch
-      - run: python3 tools/pack.py out
+      # Como la receta oficial: .github/room.sh limita la memoria para que la máquina no se cuelgue.
+      - run: BLOOD_CPU=x86-64-v2 python3 tools/pack.py out
+        shell: bash .github/room.sh {0}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hemoglobin-sin-avx2
